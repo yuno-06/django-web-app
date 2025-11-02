@@ -1,0 +1,29 @@
+POST_DETAIL_HTML = '''
+{% extends 'blog/base.html' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<article>
+    <h1>{{ post.title }}</h1>
+    <p class="text-muted">
+        By {{ post.author.username }} | {{ post.created_date|date:"F d, Y" }}
+        {% if post.updated_date != post.created_date %}
+            | Updated: {{ post.updated_date|date:"F d, Y" }}
+        {% endif %}
+    </p>
+    <hr>
+    <div class="content">
+        {{ post.content|linebreaks }}
+    </div>
+    
+    {% if user == post.author %}
+        <div class="mt-4">
+            <a href="{% url 'post_update' post.slug %}" class="btn btn-warning">Edit</a>
+            <a href="{% url 'post_delete' post.slug %}" class="btn btn-danger">Delete</a>
+        </div>
+    {% endif %}
+    
+    <a href="{% url 'post_list' %}" class="btn btn-secondary mt-3">Back to Posts</a>
+</article>
+{% endblock %}
